@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un regalo para ti 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd6e8, #ff9ecb);
+  color: #fff;
+}
+
+/* ===== CORAZONES FONDO ===== */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.6);
+  animation: float 10s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* ===== PANTALLAS ===== */
+.screen {
+  display: none;
+  height: 100vh;
+  padding: 30px;
+  text-align: center;
+  animation: fade 0.6s ease;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+
+/* ===== BOTONES ===== */
+button {
+  margin: 10px;
+  padding: 15px 25px;
+  border-radius: 30px;
+  border: none;
+  background: #ff5fa2;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+  background: #ff3d8a;
+  transform: scale(1.08);
+}
+
+/* ===== JUEGO CORAZONES ===== */
+.words {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.word {
+  background: #ff85b3;
+  padding: 12px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.selected {
+  background: #ff2f7d;
+}
+
+/* ===== CAJA REGALO ===== */
+.gift {
+  font-size: 100px;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.firework {
+  font-size: 40px;
+  animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== PANTALLA 1 ===== -->
+<div class="screen active" id="s1">
+  <h1>Hola amor 💖</h1>
+  <p>
+    Recibiste esto porque eres perfecta, cariñosa, amorosa, preciosa  
+    y una increíblemente mujer, por todos lados, y tambien por que hoy es 10 💗
+  </p>
+  <button onclick="go(2)">Comenzar 💗</button>
+</div>
+
+<!-- ===== JUEGO 1 ===== -->
+<div class="screen" id="s2">
+  <h1>Juego 1 💕</h1>
+  <p>¿Qué es lo que más amo de ti?</p>
+
+  <button onclick="wrong()">Tu sonrisa</button>
+  <button onclick="wrong()">Tus ojos</button>
+  <button onclick="correct1()">Todas las anteriores</button>
+  <button onclick="wrong()">Tus tu cuerpo</button>
+  <button onclick="wrong()">Tu forma de pensar</button>
+  <button onclick="wrong()">La forma en la que me amas</button>
+  
+</div>
+
+<!-- ===== JUEGO 2 ===== -->
+<div class="screen" id="s3">
+  <h1>Juego 2 💗</h1>
+  <p>Presiona los botones en orden para formar el mensaje correcto que siempre te digo</p>
+
+  <div class="words" id="words">
+    <div class="word">vida</div>
+    <div class="word">lo</div>
+    <div class="word">mas</div>
+    <div class="word">mejor</div>
+    <div class="word">adorable</div>
+    <div class="word">eres</div>
+    <div class="word">de</div>
+    <div class="word">hermosa</div>
+    <div class="word">mi</div>
+
+  </div>
+</div>
+
+<!-- ===== JUEGO 3 ===== -->
+<div class="screen" id="s4">
+  <h1>Juego 3 💞</h1>
+  <p>El mejor día de mi vida fue…</p>
+
+  <p><strong>Elige las 3 opciones correctas</strong></p>
+
+  <div class="words">
+    <button onclick="pick(1)">10</button>
+    <button onclick="pick(2)">05</button>
+    <button onclick="pick(3)">22</button>
+    <button onclick="pick(4)">14</button>
+    <button onclick="pick(5)">01</button>
+    <button onclick="pick(6)">20</button>
+  </div>
+
+  <p id="hint"></p>
+</div>
+
+<!-- ===== REGALO FINAL ===== -->
+<div class="screen" id="s5">
+  <h1>Regalo Final 🎁</h1>
+  <p>Toca la caja…</p>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+  <div id="final"></div>
+</div>
+
+<script>
+/* ===== CORAZONES ===== */
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=5+Math.random()*5+"s";
+  document.body.appendChild(h);
+}
+
+/* ===== NAVEGACIÓN ===== */
+function go(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+}
+
+/* ===== JUEGO 1 ===== */
+function wrong(){
+  alert("Ups… intenta otra vez 💗");
+}
+
+function correct1(){
+  alert("Todo… incluido tu potazo 😘");
+  go(3);
+}
+
+/* ===== JUEGO 2 ===== */
+let order=["eres","lo","mejor","de","mi","vida"];
+let current=[];
+
+document.querySelectorAll(".word").forEach(w=>{
+  w.onclick=()=>{
+    w.classList.add("selected");
+    current.push(w.innerText);
+    if(current.length===6){
+      if(JSON.stringify(current)===JSON.stringify(order)){
+        alert("Exacto mi amor siempre seras lo mejor que tengo en mi vida 💖");
+        go(4);
+      } else {
+        alert("Intenta de nuevo amor 💕");
+        current=[];
+        document.querySelectorAll(".word").forEach(x=>x.classList.remove("selected"));
+      }
+    }
+  }
+});
+
+/* ===== JUEGO 3 ===== */
+let date=[];
+let attempts=0;
+
+function pick(n){
+  const values={1:"10",2:"05",3:"22",4:"14",5:"01",6:"20"};
+  date.push(values[n]);
+
+  if(date.length===3){
+    if(date.join("-")==="10-01-22"){
+      alert("💞 Exacto… nuestra fecha 💞");
+      go(5);
+    } else {
+      attempts++;
+      date=[];
+      let hint=document.getElementById("hint");
+      if(attempts===1) hint.innerText="Pista: es un día especial 💗";
+      if(attempts>=2) hint.innerText="Pista: el día que tomé la mejor decisión 💕";
+    }
+  }
+}
+
+/* ===== REGALO ===== */
+function openGift(){
+  let f=document.getElementById("final");
+  f.innerHTML=`
+    <div class="firework">🎆🎇🎆</div>
+    <p>
+      Hoy el tiempo se detiene solo para recordarme lo afortunado que soy de tenerte.
+      Eres perfecta en cada detalle, en cada gesto y en todo lo que eres.
+      Este pequeño código guarda algo mucho más grande: lo inmenso que significas para mí.
+      Aunque la distancia exista, mi amor siempre encuentra la forma de abrazarte, cuidarte y engreírte.
+      Y aprovechando este momento tan nuestro, quiero preguntarte algo desde el corazón:
+                            ¿Quieres ser mi San Valentín? ✨
+    </p>
+    <h2>CÓDIGO RAPPI: 333</h2>
+  `;
+}
+</script>
+
+</body>
+</html>
+
+
+
+
